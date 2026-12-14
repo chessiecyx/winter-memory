@@ -1,0 +1,7 @@
+*{box-sizing:border-box}
+html,body,main{width:100%;height:100%;margin:0;overflow:hidden;background:#020913;color:#e9f8ff}
+main{position:relative;isolation:isolate}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+#error{position:absolute;top:45%;width:100%;text-align:center;padding:0 24px;font:16px system-ui}
+[hidden]{display:none!important}
