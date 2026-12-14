@@ -115,7 +115,7 @@ function start() {
     if (!textures.has(index)) {
       const map=loader.load(photos[index].src);
       map.colorSpace=T.SRGBColorSpace;
-      map.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
+      map.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
       textures.set(index,map);
     }
     return textures.get(index);
@@ -188,7 +188,8 @@ function start() {
     camera.updateProjectionMatrix();
     camera.updateMatrixWorld();
     air.uniforms.aspect.value=camera.aspect;
-    dpr=Math.min(devicePixelRatio,mobile?1.45:1.65)*quality;
+    // Keep enough screen pixels for the photos as particle quality drops.
+    dpr=Math.min(devicePixelRatio,mobile?Math.max(1.75,2.15*quality):Math.max(1.4,1.85*quality));
     renderer.setPixelRatio(dpr);
     renderer.setSize(width,height,false);
     uniforms.pixel.value=dpr*clamp(height/720,.65,1.55);
