@@ -123,6 +123,8 @@ function start() {
   function makeCard() {
     const group=new T.Group();
     const image=new T.Mesh(photoGeometry,new T.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}));
+    image.material.toneMapped=false;
+    image.layers.set(2);
     group.add(image);
     return {group,image};
   }
@@ -204,6 +206,10 @@ function start() {
     drawScreen(air);
     renderer.render(scene,camera);
     drawScreen(bloom);
+    // Composite the sRGB photos last so the additive glow cannot wash them out.
+    camera.layers.set(2);
+    renderer.render(scene,camera);
+    camera.layers.set(0);
   }
   function updateCards() {
     let replaced=false;
